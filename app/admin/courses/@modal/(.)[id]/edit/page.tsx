@@ -13,13 +13,12 @@ export default function InterceptedEditCourseModal() {
   const params = useParams();
   const id = params?.id as string;
   const isMobile = useIsMobile();
-  const [course, setCourse] = useState<Course | null | undefined>(undefined);
+  const [course, setCourse] = useState<Course | null | undefined>(() => {
+    return id ? getCourseById(id) || null : undefined;
+  });
 
   useEffect(() => {
-    if (id) {
-      const found = getCourseById(id);
-      setCourse(found || null);
-    }
+    setCourse(id ? getCourseById(id) || null : undefined);
   }, [id]);
 
   const handleDismiss = () => {

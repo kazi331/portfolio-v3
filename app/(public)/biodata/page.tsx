@@ -40,5 +40,5 @@ export const metadata: Metadata = {
 
 export default async function BiodataPage({ searchParams }: { searchParams: Promise<{ edit?: string }> }) {
     const { edit } = await searchParams;
-    return <BiodataDocument editable={edit === "true"} />;
+    return <BiodataDocument editable={edit === "true"} anonymous={false} />;
 }

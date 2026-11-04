@@ -1,96 +1,25 @@
+import {
+  education,
+  experience,
+  family,
+  partnerFacts,
+  personalFacts,
+  qualities,
+} from "@/lib/biodata";
+import {
+  education as anonymousEducation,
+  experience as anonymousExperience,
+  family as anonymousFamily,
+  partnerFacts as anonymousPartnerFacts,
+  personalFacts as anonymousPersonalFacts,
+  qualities as anonymousQualities,
+} from "@/lib/biodata_anonymous";
 import portrait from "@/public/Sharif-passport-photo.jpg";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { EditButton } from "./EditButton";
 import { PrintButton } from "./PrintButton";
 import styles from "./biodata.module.css";
-
-
-const personalFacts = [
-  { label: "Date of birth", value: "1999" },
-  { label: "Height", value: "5 ft 8 in (173 cm)" },
-  { label: "Weight", value: "66 kg" },
-  { label: "Blood group", value: "B+" },
-  { label: "Religion", value: "Islam" },
-  { label: "Complexion", value: "Medium" },
-  { label: "Nationality", value: "Bangladeshi" },
-  { label: "Marital status", value: "Never Married" },
-];
-
-const education = [
-  {
-    qualification: "B.A. (Honours) in English",
-    institution: "Govt. Safar Ali College, under National University",
-    session: "2017 - 2018",
-  },
-  {
-    qualification: "HSC (Science)",
-    institution: "Mosharraf Hossain Khan Chowdhury University College",
-    session: "2017",
-  },
-  {
-    qualification: "SSC (Science)",
-    institution: "Gopalnagar B.A.B. High School",
-    session: "2015",
-  },
-];
-
-const experience = [
-  {
-    role: "Software Engineer",
-    organization: "Devsnest OPC, Dhaka",
-    period: "Oct 2025 – Aug 2026",
-  },
-  {
-    role: "Full Stack Developer",
-    organization: "Tutorsplan, Dhaka",
-    period: "2024 – 2025",
-  },
-  {
-    role: "Frontend Engineer",
-    organization: "Approveage Inc., Canada (Remote)",
-    period: "2023 – 2024",
-  },
-  {
-    role: "Assistant Teacher",
-    organization: "Ekattor Multimedia High School, Brahmanpara",
-    period: "2019 – 2021",
-  },
-  {
-    role: "Assistant Teacher",
-    organization: "Green Bangla Model High School, Narayanganj",
-    period: "2018 – 2019",
-  },
-];
-
-const family = [
-  {
-    label: "Father",
-    value: "Kazi Sham Mia — Former employee of the Government Social Welfare Service",
-  },
-  { label: "Mother", value: "Hosneyara Begum — Homemaker" },
-  {
-    label: "Siblings",
-    value:
-      "Five brothers and two sisters. I am the fourth among five brothers. My three elder brothers work in Saudi Arabia, and my younger brother is an HSC student. Both of my sisters are married.",
-  },
-  {
-    label: "Brothers-in-law",
-    value:
-      "My elder sister’s husband serves as an Imam and Khatib at a mosque in Cumilla city. My younger sister’s husband is a businessman based in Mirpur, Dhaka.",
-  },
-];
-
-const partnerFacts = [
-  { label: "Preferred age", value: "18–25 years" },
-  { label: "Preferred height", value: "5 ft 2 in or above" },
-  { label: "Education", value: "SSC to Honours, or equivalent" },
-];
-
-const qualities = [
-  "Practicing Muslim with good character and manners",
-  "Honest, polite, responsible, and family-oriented",
-  "Respectful and supportive, and values education, modesty, and Islamic principles",
-];
 
 function Editable({
   as: Tag = "span",
@@ -126,7 +55,23 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-export function BiodataDocument({ editable = false }: { editable?: boolean }) {
+export function BiodataDocument({ editable = false, anonymous = false }: { editable?: boolean; anonymous?: boolean }) {
+  const displayName = anonymous ? "[Name Withheld]" : "Kazi Shariful Islam";
+  const displaySubtitle = anonymous ? "Software Engineer · Graduate" : "Self-taught Software Engineer · Honours Graduate";
+  const displayLocation = anonymous ? "Dhaka, Bangladesh" : "Mirpur, Dhaka · Originally from Brahmanpara, Cumilla";
+  const displayPresentAddress = anonymous ? "Dhaka, Bangladesh" : "Mirpur, Dhaka";
+  const displayPermanentAddress = anonymous ? "Bangladesh" : "Brahmanpara, Cumilla";
+  const displayPhone = anonymous ? "[Phone Number Withheld]" : "+8801612178331";
+  const displayEmail = anonymous ? "talk2sayem@gmail.com" : "sharifuli.dev@gmail.com";
+  const displayGuardianPhone = anonymous ? "[Guardian Phone Withheld]" : "01922512001";
+
+  const currentPersonalFacts = anonymous ? anonymousPersonalFacts : personalFacts;
+  const currentEducation = anonymous ? anonymousEducation : education;
+  const currentExperience = anonymous ? anonymousExperience : experience;
+  const currentFamily = anonymous ? anonymousFamily : family;
+  const currentPartnerFacts = anonymous ? anonymousPartnerFacts : partnerFacts;
+  const currentQualities = anonymous ? anonymousQualities : qualities;
+
   return (
     <div className={styles.root}>
       <div className={styles.toolbar}>
@@ -140,16 +85,23 @@ export function BiodataDocument({ editable = false }: { editable?: boolean }) {
       ) : null}
 
       <main id="biodata" className={styles.document}>
+        {anonymous && (
+          <div className={styles.anonymousBanner}>
+            <span className={styles.anonymousBannerText}>⚠️ Anonymous Mode - Personal Information Withheld</span>
+          </div>
+        )}
         <section className={styles.page}>
           <header className={styles.hero}>
             <div>
               <div className={styles.eyebrow}>Personal · Educational · Professional & Family Profile</div>
-              <Editable as="h1">Kazi Shariful Islam</Editable>
-              <Editable as="p">Self-taught Software Engineer · Honours Graduate</Editable>
-              <Editable as="p">Mirpur, Dhaka · Originally from Brahmanpara, Cumilla</Editable>
+              <Editable as="h1">{displayName}</Editable>
+              <Editable as="p">{displaySubtitle}</Editable>
+              <Editable as="p">{displayLocation}</Editable>
             </div>
-            {portrait ? (
-              <img className={styles.portrait} src={portrait.src} alt="Kazi Shariful Islam portrait" />
+            {anonymous ? (
+              <div className={styles.portrait} role="img" aria-label="Portrait withheld" />
+            ) : portrait ? (
+              <Image width={200} height={260} className={styles.portrait} src={portrait.src} alt="Kazi Shariful Islam portrait" />
             ) : (
               <div className={styles.portrait} role="img" aria-label="Kazi Shariful Islam portrait" />
             )}
@@ -158,7 +110,7 @@ export function BiodataDocument({ editable = false }: { editable?: boolean }) {
           <div className={styles.content}>
             <Section title="Personal Information">
               <div className={styles.facts}>
-                {personalFacts.map((fact) => (
+                {currentPersonalFacts.map((fact) => (
                   <Fact key={fact.label} label={fact.label} value={fact.value} />
                 ))}
               </div>
@@ -168,11 +120,11 @@ export function BiodataDocument({ editable = false }: { editable?: boolean }) {
               <div className={styles.twoCol}>
                 <div className={styles.address}>
                   <span className={styles.label}>Present address</span>
-                  <Editable className={styles.value}>Mirpur, Dhaka</Editable>
+                  <Editable className={styles.value}>{displayPresentAddress}</Editable>
                 </div>
                 <div className={styles.address}>
                   <span className={styles.label}>Permanent address</span>
-                  <Editable className={styles.value}>Brahmanpara, Cumilla</Editable>
+                  <Editable className={styles.value}>{displayPermanentAddress}</Editable>
                 </div>
               </div>
             </Section>
@@ -187,7 +139,7 @@ export function BiodataDocument({ editable = false }: { editable?: boolean }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {education.map((row) => (
+                  {currentEducation.map((row) => (
                     <tr key={row.qualification}>
                       <Editable as="td">{row.qualification}</Editable>
                       <Editable as="td">{row.institution}</Editable>
@@ -213,7 +165,7 @@ export function BiodataDocument({ editable = false }: { editable?: boolean }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {experience.map((row) => (
+                  {currentExperience.map((row) => (
                     <tr key={`${row.role}-${row.period}`}>
                       <Editable as="td">{row.role}</Editable>
                       <Editable as="td">{row.organization}</Editable>
@@ -231,7 +183,7 @@ export function BiodataDocument({ editable = false }: { editable?: boolean }) {
             <Section title="Family Background">
               <table className={styles.family}>
                 <tbody>
-                  {family.map((row) => (
+                  {currentFamily.map((row) => (
                     <tr key={row.label}>
                       <th>{row.label}</th>
                       <Editable as="td">{row.value}</Editable>
@@ -251,33 +203,43 @@ export function BiodataDocument({ editable = false }: { editable?: boolean }) {
 
             <Section title="Expectations for My Life Partner">
               <div className={styles.partnerFacts}>
-                {partnerFacts.map((fact) => (
+                {currentPartnerFacts.map((fact) => (
                   <Fact key={fact.label} label={fact.label} value={fact.value} />
                 ))}
               </div>
               <p className={`${styles.label} ${styles.qualitiesLabel}`}>Desired qualities</p>
               <Editable as="ul">
-                {qualities.map((item) => (
+                {currentQualities.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </Editable>
               <Editable as="div" className={styles.statement}>
-                “I hope to build a peaceful, faith-centered family grounded in mutual respect, trust,
-                companionship, and support.”
+                &ldquo;I hope to build a peaceful, faith-centered family grounded in mutual respect, trust,
+                companionship, and support.&rdquo;
               </Editable>
             </Section>
 
             <Section title="Contact">
               <div className={styles.contact}>
-                <Fact
-                  label="Personal phone"
-                  value={<a href="tel:+8801612178331">+8801612178331</a>}
-                />
-                <Fact
-                  label="Email"
-                  value={<a href="mailto:sharifuli.dev@gmail.com">sharifuli.dev@gmail.com</a>}
-                />
-                <Fact label="Guardian (father)" value={<a href="tel:01922512001">01922512001</a>} />
+                {anonymous ? (
+                  <>
+                    <Fact label="Personal phone" value={displayPhone} />
+                    <Fact label="Email" value={displayEmail} />
+                    <Fact label="Guardian (father)" value={displayGuardianPhone} />
+                  </>
+                ) : (
+                  <>
+                    <Fact
+                      label="Personal phone"
+                      value={<a target="_blank" href="https://wa.me/+8801612178331?text=Hi%2C%20I'm%20interested%20in%20your%20biodata">+8801612178331</a>}
+                    />
+                    <Fact
+                      label="Email"
+                      value={<a href="mailto:sharifuli.dev@gmail.com">sharifuli.dev@gmail.com</a>}
+                    />
+                    <Fact label="Guardian (father)" value={<a href="tel:01922512001">01922512001</a>} />
+                  </>
+                )}
               </div>
             </Section>
 
