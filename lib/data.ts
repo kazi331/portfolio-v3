@@ -10,7 +10,7 @@ export const personalInfo: PersonalInfo = {
   linkedin: 'https://linkedin.com/in/kazi331',
   website: 'https://kazisharif.dev',
   summary: 'Full Stack Software Engineer with 3+ years of experience building production applications with Node.js, TypeScript, and Next.js. Experienced across frontend, REST APIs, databases, and Docker, with end-to-end ownership of production applications.',
-  profileImage: 'https://github.com/kazi331.png'
+  profileImage: '/profile_image.jpg'
 };
 
 export const stats: Stat[] = [
