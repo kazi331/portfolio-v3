@@ -4,6 +4,7 @@ import { DEFAULT_PROFILE, loadProfileText, PROFILE_OPTIONS } from "@/lib/resume/
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./resume.css";
+import { siteConfig } from "@/lib/seo";
 
 export const resumeFont = Inter({
   subsets: ["latin"],
@@ -15,6 +16,21 @@ export const resumeFont = Inter({
 export const metadata: Metadata = {
   title: "Resume PDF Generator",
   description: "Edit resume JSON, preview it live, and download a polished PDF.",
+  alternates: {
+    canonical: `${siteConfig.url}/resume`,
+  },
+  openGraph: {
+    url: `${siteConfig.url}/resume`,
+    type: "website",
+    images: [
+      {
+        url: "/Sharif-passport-photo.jpg",
+        width: 1499,
+        height: 1933,
+        alt: "Kazi Shariful Islam — Resume Generator",
+      }
+    ]
+  }
 };
 
 // Read the JSON files on every request so edits in /data show up on refresh.

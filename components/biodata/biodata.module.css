@@ -313,7 +313,7 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 600px) {
+@media screen and (max-width: 600px) {
   .root {
     padding: 76px 6px 20px;
   }
@@ -405,13 +405,34 @@
     margin: 0;
   }
 
+  .root,
+  .root *,
+  .root *::before,
+  .root *::after {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  :global(html),
+  :global(body) {
+    background: white !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  :global(#navbar) {
+    display: none !important;
+  }
+
   .root {
-    padding: 0;
-    background: white;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: white !important;
     font-size: 10pt;
-    min-height: 0;
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
+    min-height: 0 !important;
+    height: auto !important;
   }
 
   .toolbar,
@@ -420,30 +441,39 @@
   }
 
   .document {
-    max-width: none;
-    margin: 0;
-    box-shadow: none;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
   }
 
   .page {
-    width: 210mm;
-    height: 297mm;
-    min-height: 297mm;
-    padding: 13mm 14mm 16mm;
-    overflow: hidden;
+    width: 100%;
+    max-width: 210mm;
+    height: auto;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 10mm 12mm 12mm;
+    box-sizing: border-box;
+    page-break-inside: avoid;
+    break-inside: avoid;
     page-break-after: always;
     break-after: page;
   }
 
   .page:last-child {
-    page-break-after: auto;
-    break-after: auto;
+    page-break-after: avoid;
+    break-after: avoid;
   }
 
   .hero {
-    padding: 7mm 7mm;
+    padding: 6mm 7mm;
     grid-template-columns: 1fr 31mm;
     gap: 6mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .portrait {
@@ -452,22 +482,60 @@
   }
 
   .root h1 {
-    font-size: 22pt;
+    font-size: 20pt;
+    line-height: 1.15;
+    margin: 2mm 0;
   }
 
   .content {
-    padding: 6mm 7mm 10mm;
+    padding: 5mm 6mm 6mm;
   }
 
   .section {
-    margin-bottom: 4mm;
+    margin-bottom: 3.5mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
-  :global(body) {
-    background: white !important;
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
 
-  :global(#navbar) {
-    display: none !important;
+  .fact {
+    border-right: 1px solid var(--line) !important;
+    border-bottom: 1px solid var(--line) !important;
+  }
+
+  .twoCol {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .address + .address {
+    border-left: 1px solid var(--line) !important;
+    border-top: 0 !important;
+  }
+
+  .partnerFacts {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  .partnerFacts .fact {
+    border-right: 1px solid var(--line) !important;
+    border-bottom: 0 !important;
+  }
+
+  .contact {
+    grid-template-columns: 1fr 1.2fr 1fr !important;
+  }
+
+  .contact .fact {
+    border-right: 1px solid var(--line) !important;
+    border-bottom: 0 !important;
+  }
+
+  .table,
+  .family {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
