@@ -114,22 +114,36 @@
   "phone": "+8801612-178331",
   "projects": [
     {
-      "highlights": [ "Solo-built bundle/checkout app for Shopify merchants, end-to-end — DB design to storefront UI."],
+      "highlights": [
+        "Solo-built bundle/checkout app for Shopify merchants, end-to-end — DB design to storefront UI."
+      ],
       "link": "https://mixory-bundles.com/",
       "stack": "Next.js, React, Node.js, Prisma, PostgreSQL, Shopify Functions",
       "title": "Mixory Bundles — Shopify App"
     },
     {
-      "highlights": [ "Course search/enrollment, progress tracking, real-time chat, admin panel."],
+      "highlights": [
+        "Course search/enrollment, progress tracking, real-time chat, admin panel."
+      ],
       "link": null,
       "stack": "Next.js 14, Redux, TanStack Query, NestJS, Tailwind CSS",
       "title": "EdTech Learning Platform"
     },
     {
-      "highlights": [ "Auth, document upload, real-time notifications via Firebase."],
+      "highlights": [
+        "Auth, document upload, real-time notifications via Firebase."
+      ],
       "link": "https://play.google.com/store/apps/details?id=com.approveage&hl=en",
       "stack": "React Native, Redux, Firebase, REST API",
       "title": "Maison: The Property App"
+    },
+    {
+      "highlights": [
+        "Auth, Bride/Groom search, profile creation, interest based connection mechanism."
+      ],
+      "link": "https://nikah.kazisharif.dev",
+      "stack": "Next.js, TypeScript, Python, FastAPI, Postgresql",
+      "title": "Nikah - Matrimony App"
     }
   ],
   "skills": [
@@ -158,6 +172,6 @@
       "value": "Claude Code, Cursor, GitHub Copilot"
     }
   ],
-  "summary": "Frontend Developer with 3+ years of experience building high-performance applications with React.js, Next.js, and TypeScript. Focused on component architecture, state management, performance, and accessible, responsive interfaces.",
+  "summary": "Frontend Developer with over 3 years of experience building high-performance applications with React.js, Next.js, and TypeScript. Focused on component architecture, state management, performance, Core Web Vitals, accessibility, and responsive interfaces.",
   "title": "Frontend Developer — React.js / Next.js / TypeScript"
 }
